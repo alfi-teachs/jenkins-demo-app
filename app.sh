@@ -1,6 +1,4 @@
-
 #!/bin/sh
-
 
 echo "======================================"
 echo "JENKINS DEMO APPLICATION"
