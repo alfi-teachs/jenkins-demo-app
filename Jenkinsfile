@@ -3,7 +3,6 @@ agent any
 
 ```
 stages {
-
     stage('Checkout') {
         steps {
             echo 'Checking out application code...'
@@ -15,7 +14,6 @@ stages {
             sh 'sh app.sh'
         }
     }
-
 }
 
 post {
