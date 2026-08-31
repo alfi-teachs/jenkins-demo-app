@@ -16,6 +16,29 @@ pipeline {
             }
         }
     }
+    
+    stages {
+        stage('Build Docker Image') {
+            steps {
+                echo 'Building Docker image...'
+                sh 'docker build -t jenkins-demo-app:latest .'
+            }
+        }
+
+        stage('Run Docker Container') {
+            steps {
+                echo 'Running Docker container...'
+                sh 'docker run --rm jenkins-demo-app:latest'
+            }
+        }
+    
+   
+        stage('verify Docker Image') {
+            steps {
+                sh 'docker images jenkins-demo-app'
+            }
+        }
+    }
 
     post {
         success {
