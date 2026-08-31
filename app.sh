@@ -2,7 +2,7 @@
 
 echo "Application: Jenkins Demo App"
 echo "Environment: Jenkins CI"
-echo "Version: 2.1"
+echo "Version: 2.3"
 
 echo "Application is running successfully."
 
