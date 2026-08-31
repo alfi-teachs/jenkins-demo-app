@@ -48,7 +48,7 @@ pipeline {
             steps {
                 sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
             }
-        }
+        
 
         stage('Verify Docker Image') {
             steps {
