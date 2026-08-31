@@ -1,9 +1,9 @@
-
-
+```groovy
 pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Checking out application code...'
@@ -15,25 +15,14 @@ pipeline {
                 sh 'sh app.sh'
             }
         }
-    }
-    
-    stages {
+
         stage('Build Docker Image') {
             steps {
-                echo 'Building Docker image...'
-                sh 'docker build -t jenkins-demo-app:latest .'
+                sh 'docker build -t jenkins-demo-app:v1 .'
             }
         }
 
-        stage('Run Docker Container') {
-            steps {
-                echo 'Running Docker container...'
-                sh 'docker run --rm jenkins-demo-app:latest'
-            }
-        }
-    
-   
-        stage('verify Docker Image') {
+        stage('Verify Docker Image') {
             steps {
                 sh 'docker images jenkins-demo-app'
             }
@@ -50,5 +39,4 @@ pipeline {
         }
     }
 }
-
-
+```
