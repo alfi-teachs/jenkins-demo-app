@@ -44,27 +44,28 @@ pipeline {
             }
         }
         
-        
-        stage('Push Docker Image') {
-            steps {
-                sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
-            }
-        
-
         stage('Verify Docker Image') {
-            steps {
-                sh 'docker images ${IMAGE_NAME}'
-            }
-        }
-    }
-
-    post {
-        success {
-            echo 'Docker image pushed successfully to Docker Hub!'
-        }
-
-        failure {
-            echo 'Pipeline failed!'
-        }
+    steps {
+        sh 'docker images ${IMAGE_NAME}'
     }
 }
+
+stage('Push Docker Image') {
+    steps {
+        sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
+    }
+}
+
+}   // closes stages
+
+post {
+    success {
+        echo 'Docker image pushed successfully to Docker Hub!'
+    }
+
+    failure {
+        echo 'Pipeline failed!'
+    }
+}
+
+}   // closes pipeline
