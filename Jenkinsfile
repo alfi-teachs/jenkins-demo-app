@@ -56,6 +56,14 @@ stage('Push Docker Image') {
     }
 }
 
+stage('SonarQube Analysis') {
+    steps {
+        withSonarQubeEnv('sonarqube') {
+            sh 'sonar-scanner'
+        }
+    }
+}
+
 }   // closes stages
 
 post {
